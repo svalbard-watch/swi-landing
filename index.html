@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <!-- landing.js looks for this marker to tell this page from the app. Keep it. -->
+    <meta name="swi-landing" content="1" />
+    <title>Svalbard Watch opens 5 January 2027</title>
+    <meta
+      name="description"
+      content="Live weather observations, forecasts and avalanche warnings for Svalbard, on one map. Opens 5 January 2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Svalbard Watch opens 5 January 2027" />
+    <meta
+      property="og:description"
+      content="Live weather observations, forecasts and avalanche warnings for Svalbard, on one map."
+    />
+    <meta name="theme-color" content="#0a2a42" />
+    <link rel="canonical" href="https://svalbardwatch.no/" />
+    <link rel="icon" type="image/svg+xml" href="landing-assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="landing-assets/fonts/source-serif-4-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="landing-assets/landing.css" />
+    <script src="landing-assets/landing.js" defer></script>
+  </head>
+  <body>
+    <img class="coast" src="landing-assets/coastline.svg" alt="" width="1000" height="1036" />
+
+    <!-- Shown by landing.js: without it, the page stays in English. -->
+    <div class="languages" role="group" aria-label="Language / Språk" hidden>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="nb" lang="nb" aria-pressed="false">Norsk</button>
+    </div>
+
+    <main>
+      <!-- Logo: put it here, above the name, once there is one. -->
+      <h1>Svalbard Watch</h1>
+      <p class="lead" data-text="lead">
+        Live weather observations, forecasts and avalanche warnings for Svalbard, on one map.
+      </p>
+
+      <!-- Hidden from screen readers, which get the date below instead of a ticking clock. -->
+      <div class="countdown" aria-hidden="true" hidden>
+        <div><b data-unit="days">00</b><span data-text="days">days</span></div>
+        <div><b data-unit="hours">00</b><span data-text="hours">hours</span></div>
+        <div><b data-unit="minutes">00</b><span data-text="minutes">minutes</span></div>
+        <div><b data-unit="seconds">00</b><span data-text="seconds">seconds</span></div>
+      </div>
+
+      <!-- The launch time: `datetime` drives the countdown, the text is what people read. -->
+      <p class="date">
+        <time datetime="2027-01-05T09:00:00+01:00" data-text="date"
+          >Opens Tuesday 5 January 2027 at 09:00, Svalbard time</time
+        >
+      </p>
+      <p class="opening" role="status"></p>
+
+      <p class="demo">
+        <span data-text="demo">Need the map today?</span>
+        <a href="https://demo.svalbardwatch.no/" data-text="demoLink">Use the proof of concept version</a>
+      </p>
+    </main>
+
+    <footer>
+      <p data-text="credit">
+        Hosted by UNIS, the University Centre in Svalbard. Developed by a community of volunteers.
+      </p>
+      <nav>
+        <a href="https://github.com/svalbard-watch">GitHub</a>
+        <a href="https://github.com/svalbard-watch/SWI/issues" data-text="issues">Report a problem</a>
+      </nav>
+    </footer>
+  </body>
+</html>

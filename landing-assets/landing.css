@@ -1,0 +1,253 @@
+/* Colours and type from swi-frontend: app/assets/css/main.css (fjord, ink) and intro.css
+   (the blueprint navy and its 32 px grid). */
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --blueprint: #0a2a42;
+  --line: #9fb9cc66;
+  --text: #f3f7fa;
+  --text-soft: #c9d9e5;
+  --serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The page's own overflow, so that the body can clip the map that runs off its side. */
+html {
+  overflow: auto;
+  background: var(--blueprint);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  overflow: clip;
+  background:
+    linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--blueprint);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--sans);
+}
+
+.coast {
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - 2rem);
+  right: max(-6vw, -6rem);
+  width: auto;
+  height: min(100% - 9rem, 58rem);
+  translate: 0 -50%;
+}
+
+main {
+  align-self: center;
+  max-width: 38rem;
+  padding-block: 4rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font: 600 clamp(2.75rem, 7vw, 5rem) / 1.02 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 27em;
+  margin: 1.25rem 0 0;
+  color: var(--text-soft);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  text-wrap: pretty;
+}
+
+/* The countdown sits on a dimension line, as on a technical drawing. */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 32rem;
+  margin-top: 2.75rem;
+  border-inline: 1px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+}
+
+.countdown > div {
+  padding: 0.25rem 0 0.9rem 1rem;
+}
+
+.countdown > div + div {
+  background: linear-gradient(var(--line), var(--line)) 0 100% / 1px 0.6rem no-repeat;
+}
+
+.countdown b {
+  display: block;
+  font: 500 clamp(2.1rem, 7vw, 3.5rem) / 1.1 var(--mono);
+  letter-spacing: -0.04em;
+}
+
+.countdown span {
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+}
+
+.date {
+  margin: 1.25rem 0 0;
+  font-weight: 500;
+}
+
+.opening {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.opening:not(:empty) {
+  margin-top: 2.75rem;
+  color: var(--text);
+  font: 600 clamp(1.5rem, 3.5vw, 2rem) / 1.25 var(--serif);
+}
+
+.is-opening .date {
+  display: none;
+}
+
+.demo {
+  margin: 2.25rem 0 0;
+  color: var(--text-soft);
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: #9fb9cc;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.languages {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 0.3125rem;
+  background: var(--blueprint);
+}
+
+.languages button {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--text-soft);
+  font: 500 0.9375rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.languages button:hover {
+  color: var(--text);
+}
+
+.languages button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--blueprint);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Narrow screens: the map moves up behind the name and fades back, so the text stays readable. */
+@media (max-width: 60rem) {
+  .coast {
+    top: 1rem;
+    right: -30vw;
+    width: min(115vw, 44rem);
+    height: auto;
+    translate: none;
+    opacity: 0.3;
+  }
+
+  main {
+    align-self: end;
+  }
+}
+
+@media (max-width: 30rem) {
+  .countdown > div {
+    padding-left: 0.6rem;
+  }
+
+  .countdown span {
+    font-size: 0.875rem;
+  }
+}
